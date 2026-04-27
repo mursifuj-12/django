@@ -1,0 +1,12 @@
+{% extends 'base.html' %}
+
+{% block title %}Контакты - Котики{% endblock %}
+
+{% block content %}
+<h1 style="color: white; margin-bottom: 2rem; text-shadow: 2px 2px 4px rgba(0,0,0,0.3);"> Контакты</h1>
+<div style="display: grid; grid-template-columns: repeat(auto-fit, minmax(300px, 1fr)); gap: 2rem;">
+    <div class="card"><div class="card-body"><h3 style="color:#4C1D95;"> Адрес</h3><p>г. Москва, ул. Кошачья, д. 9</p></div></div>
+    <div class="card"><div class="card-body"><h3 style="color:#4C1D95;"> Телефоны</h3><p>+7 (495) 123-45-67<br>+7 (800) 555-35-35</p></div></div>
+    <div class="card"><div class="card-body"><h3 style="color:#4C1D95;"> Email</h3><p>info@kotiki.ru<br>support@kotiki.ru</p></div></div>
+</div>
+{% endblock %}

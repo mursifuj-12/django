@@ -1,0 +1,41 @@
+﻿{% extends 'base.html' %}
+
+{% block title %}{% if is_edit %}едактировать{% else %}Создать{% endif %} новость - Коощки{% endblock %}
+
+{% block content %}
+<div style="max-width: 800px; margin: 0 auto;">
+    <div class="card">
+        <div class="card-body">
+            <h2 style="color: #4C1D95; margin-bottom: 1.5rem;">
+                {% if is_edit %} едактировать новость{% else %}➕ Создать новость{% endif %}
+            </h2>
+            
+            <form method="POST" enctype="multipart/form-data">
+                {% csrf_token %}
+                
+                <div style="margin-bottom: 1rem;">
+                    <label style="display: block; margin-bottom: 0.5rem; font-weight: 500;">Заголовок *</label>
+                    <input type="text" name="title" required value="" 
+                           style="width: 100%; padding: 0.75rem; border: 2px solid #e0e0e0; border-radius: 8px;">
+                </div>
+                
+                <div style="margin-bottom: 1rem;">
+                    <label style="display: block; margin-bottom: 0.5rem; font-weight: 500;">Содержание *</label>
+                    <textarea name="content" required rows="10" 
+                              style="width: 100%; padding: 0.75rem; border: 2px solid #e0e0e0; border-radius: 8px;"></textarea>
+                </div>
+                
+                <div style="margin-bottom: 1rem;">
+                    <label style="display: block; margin-bottom: 0.5rem; font-weight: 500;">Изображение</label>
+                    <input type="file" name="image" accept="image/*" style="padding: 0.75rem;">
+                </div>
+                
+                <div style="display: flex; gap: 1rem; margin-top: 1.5rem;">
+                    <button type="submit" class="btn btn-primary"> Сохранить</button>
+                    <a href="{% url 'news_list' %}" class="btn btn-info"> К  списку новостей</a>
+                </div>
+            </form>
+        </div>
+    </div>
+</div>
+{% endblock %}
